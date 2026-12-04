@@ -1,0 +1,12 @@
+{
+  "name": "munizigor",
+  "description": "Plugins de Igor Muniz",
+  "owner": { "name": "Igor Muniz" },
+  "plugins": [
+    {
+      "name": "metodo",
+      "source": "./",
+      "description": "O método do my_claude: contrato, skills do ciclo e subagentes das camadas"
+    }
+  ]
+}

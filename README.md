@@ -15,6 +15,8 @@ As regras completas estão em [`metodo/.claude/metodo.md`](metodo/.claude/metodo
 ## O que tem aqui
 
 ```
+.claude-plugin/          plugin.json e marketplace.json: o repositório como plugin
+plugin/                  skill metodo (contrato e camadas) e os subagentes executor, mecanico e revisor
 metodo/                  o que vai para cada projeto e se mantém em dia sozinho
   .claude/metodo.md        o contrato: papéis, ciclo, quadro, travas, git, testes, escrita
   .claude/skills/          demanda, desenvolver, descoberta, processo
@@ -33,9 +35,14 @@ Se uma regra vale para qualquer projeto, ela fica em `metodo/`. Se depende do pr
 
 ## Como o método chega aos projetos
 
-Cada projeto guarda uma cópia do método no próprio repositório (`.claude/metodo.md`, importado na primeira linha do `CLAUDE.md`, e as skills em `.claude/skills/`). É isso que faz o método valer igual no computador e nas sessões do Claude Code na nuvem, que só enxergam o que está no repositório: plugins e a pasta `~/.claude` não chegam lá.
+**Como plugin (preferido).** Este repositório é também um marketplace com o plugin `metodo`: o contrato, as skills do ciclo, o `/novo-projeto` e três subagentes (`executor` no Sonnet, `mecanico` no Haiku, `revisor` no Opus). Instalado uma vez, vale em todo projeto e se atualiza a partir daqui, sem cópia nem workflow semanal.
 
-Para a cópia não envelhecer, o workflow "Método" de cada projeto roda toda segunda, compara a cópia com a versão daqui e, se algo mudou, abre um PR no projeto. A cópia nunca se edita no projeto: melhora-se aqui, e todos recebem. Skills próprias de um projeto convivem com as do método e não são tocadas.
+- Na nuvem (inclusive pelo celular): em claude.ai/customize/plugins, adicione o marketplace `munizigor/my_claude` e ligue o plugin `metodo`; vale para as sessões novas.
+- No computador: `/plugin install metodo --marketplace munizigor/my_claude`.
+
+Custo fixo medido: cerca de 740 tokens por sessão (nome e descrição de cada skill e agente); o texto completo só carrega quando é usado. A skill `metodo` explica as camadas: Fable para o estratégico (por `/model`, só quando preciso), Opus como sessão principal, Sonnet e Haiku como subagentes de execução.
+
+**Como cópia (projetos antigos).** Cada projeto guarda uma cópia do método (`.claude/metodo.md`, importado na primeira linha do `CLAUDE.md`, e as skills em `.claude/skills/`). O workflow "Método" de cada projeto roda toda segunda, compara a cópia com a versão daqui e, se algo mudou, abre um PR no projeto. A cópia nunca se edita no projeto: melhora-se aqui, e todos recebem. Para migrar um projeto para o plugin, apague a cópia (`.claude/metodo.md`, `.claude/metodo.skills`, `.claude/metodo.versao`, as skills do método e o `metodo.yml`) e a primeira linha do `CLAUDE.md`.
 
 O workflow "Quadro" de cada projeto chama o daqui: cria as etiquetas do método que faltarem e mantém a etiqueta de coluna junto com o quadro.
 

@@ -5,7 +5,12 @@ description: Começa um projeto novo no método do my_claude, ou faz um projeto 
 
 # /novo-projeto: um projeto no método
 
-O `my_claude` guarda o método (`metodo/`) e os modelos (`modelos/`); esta skill põe os dois num repositório. A raiz do `my_claude` é a pasta que contém `metodo/` e `modelos/`, três níveis acima deste arquivo. Numa sessão na nuvem, o `my_claude` precisa estar anexado à sessão junto com o projeto; no computador, use o clone local.
+O `my_claude` guarda o método (`metodo/`) e os modelos (`modelos/`); esta skill põe os dois num repositório. A raiz do `my_claude` é a pasta que contém `metodo/` e `modelos/`, três níveis acima deste arquivo.
+
+**Dois modos de instalar:**
+
+- **Plugin (preferido).** Se esta skill veio do plugin `metodo` (ela aparece como `/metodo:novo-projeto`), a raiz do `my_claude` é `${CLAUDE_PLUGIN_ROOT}`. O projeto não recebe cópia do método: pule o passo 2.1, não copie o workflow `metodo.yml` e tire do `CLAUDE.md` a primeira linha (`@.claude/metodo.md`), porque o contrato chega pela skill `metodo`.
+- **Cópia.** Fora do plugin, o método é copiado para o projeto e mantido em dia pelo workflow "Método". Numa sessão na nuvem, o `my_claude` precisa estar anexado junto com o projeto; no computador, use o clone local.
 
 ## 1. Combinar o começo
 
