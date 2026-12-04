@@ -5,6 +5,8 @@ description: Modo descoberta (Design Thinking), para quando o problema está ent
 
 # /descoberta: qual solução construir
 
+> Se o projeto não tiver `.claude/metodo.md` (método instalado como plugin), o contrato está na skill `metodo`.
+
 Processo para descobrir **qual** solução construir, antes do backlog. Pressupõe o passo "Problema" do método cumprido: o problema está aprovado no documento de negócio (ficha do `CLAUDE.md`); o que falta é a solução. Até o gate final, o Piloto só lê e escreve o registro da descoberta e os protótipos descartáveis da Etapa 4.
 
 ## Quando usar e quando não usar

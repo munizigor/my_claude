@@ -1,0 +1,11 @@
+{
+  "name": "metodo",
+  "displayName": "Método do my_claude",
+  "version": "1.0.0",
+  "description": "O método de Igor Muniz para criar soluções com o Claude Code: contrato, skills do ciclo (demanda, descoberta, processo, desenvolver, novo-projeto) e os subagentes das camadas tática e operacional.",
+  "author": { "name": "Igor Muniz" },
+  "repository": "https://github.com/munizigor/my_claude",
+  "license": "MIT",
+  "skills": ["./metodo/.claude/skills/", "./.claude/skills/", "./plugin/skills/"],
+  "agents": ["./plugin/agents/executor.md", "./plugin/agents/mecanico.md", "./plugin/agents/revisor.md"]
+}

@@ -5,6 +5,8 @@ description: Transforma uma ideia, um pedido ou um relato solto (texto, áudio t
 
 # /demanda: da ideia ao item do Product Backlog
 
+> Se o projeto não tiver `.claude/metodo.md` (método instalado como plugin), o contrato está na skill `metodo`.
+
 Quem chama a skill traz uma ideia em qualquer forma. O trabalho é transformá-la num item do Product Backlog pronto para o refinamento: claro, ligado ao porquê do negócio, com critérios de aceite verificáveis e as etiquetas do quadro. As regras gerais estão em `.claude/metodo.md`; o que é deste projeto (documento de negócio, resultados, fases, onde se mede o uso, onde ficam os testes, regras de marca) está na "Ficha do método" do `CLAUDE.md`. Leia os dois antes de começar.
 
 ## Princípios do Scrum que esta skill segue

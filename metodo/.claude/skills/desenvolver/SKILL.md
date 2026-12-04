@@ -5,6 +5,8 @@ description: Leva um cartão do quadro (issue do GitHub) até o código entregue
 
 # /desenvolver: do cartão ao código no ar
 
+> Se o projeto não tiver `.claude/metodo.md` (método instalado como plugin), o contrato está na skill `metodo`.
+
 A `/demanda` transforma uma ideia em cartão; esta skill transforma o cartão em código entregue. As regras gerais (travas, git, testes, segredos) estão em `.claude/metodo.md`, e o que é deste projeto (comando de teste, onde ficam os testes, escritas que pedem ok, conferências antes do PR, como conferir no ar) está na "Ficha do método" do `CLAUDE.md` e nas seções seguintes dele. Esta skill dá a ordem e aponta para essas regras, sem repeti-las.
 
 **Travas humanas, sempre.** O plano espera o ok do Navegador antes de qualquer código. Toda escrita fora do repositório espera o ok. Push e PR saem direto quando a bateria passa; o merge é sempre do Navegador.

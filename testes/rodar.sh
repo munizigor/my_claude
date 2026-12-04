@@ -63,6 +63,16 @@ for f in modelos/*/CLAUDE.md; do
 done
 
 # 7. As ferramentas compilam e os workflows são YAML válido
+# Plugin: manifestos válidos e caminhos que existem
+confere "plugin.json e marketplace.json são JSON válidos" "python3 -c \"import json; json.load(open('.claude-plugin/plugin.json')); json.load(open('.claude-plugin/marketplace.json'))\""
+confere "caminhos do plugin.json existem" "python3 -c \"import json,os; m=json.load(open('.claude-plugin/plugin.json')); assert all(os.path.exists(x) for x in m['skills']+m['agents'])\""
+for f in plugin/agents/*.md; do
+  confere "$f: tem name, description e model" "sed -n '1,6p' '$f' | grep -q '^name: ' && sed -n '1,6p' '$f' | grep -q '^description: ' && sed -n '1,6p' '$f' | grep -qE '^model: (haiku|sonnet|opus)$'"
+done
+if command -v claude > /dev/null; then
+  confere "claude plugin validate passa" "claude plugin validate . > /dev/null 2>&1"
+fi
+
 confere "quadro.py compila" "python3 -c \"import ast,sys; ast.parse(open('ferramentas/quadro.py').read())\""
 confere "scripts de shell sem erro de sintaxe" "bash -n ferramentas/instalar_metodo.sh && bash -n testes/rodar.sh"
 if python3 -c 'import yaml' 2> /dev/null; then
