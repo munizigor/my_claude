@@ -7,7 +7,7 @@ description: Revisa se uma tela ou um fluxo está bom de usar, na interface roda
 
 > Se o projeto não tiver `.claude/metodo.md` (método instalado como plugin), o contrato está na skill `metodo`.
 
-Revisão de especialista, feita pelo Piloto, de uma tela ou de um fluxo. Ela pega o que fere princípio conhecido de UI/UX: rótulo confuso, ação sem retorno, erro que não diz o que fazer, foco de teclado perdido, tela que quebra no celular. Ela não diz se a pessoa real entende o fluxo; isso só sai de sessão com gente usando, e o roteiro para isso está em `references/terceiros/ux-heuristics/references/krug-principles.md` ("Usability Testing on $0").
+Revisão de especialista, feita pelo Piloto, de uma tela ou de um fluxo. Ela pega o que fere princípio conhecido de UI/UX: rótulo confuso, ação sem retorno, erro que não diz o que fazer, foco de teclado perdido, tela que quebra no celular. Ela não diz se a pessoa real entende o fluxo; isso só sai de sessão com gente usando, e o roteiro para isso está em `references/terceiros/ux-heuristics/references/krug-principles.md`, na seção que começa por "Usability Testing".
 
 O conteúdo de UI/UX não é escrito aqui. Ele está em `references/terceiros/`, copiado de fontes consolidadas, com a origem em `ORIGEM.md`. Esta skill diz quando rodar, em que ordem e como entregar. O que é do projeto (onde a interface roda, o design system, para quem é o produto) está na "Ficha do método" do `CLAUDE.md`.
 

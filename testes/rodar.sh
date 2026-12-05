@@ -57,6 +57,11 @@ for f in metodo/.claude/skills/*/SKILL.md .claude/skills/*/SKILL.md; do
   confere "$f: tem description" "sed -n '1,5p' '$f' | grep -q '^description: .\{40,\}'"
 done
 
+# O Claude Code troca $0, $1... e $ARGUMENTS pelo que veio na chamada; no texto de uma skill, isso some com o que estava escrito
+for f in metodo/.claude/skills/*/SKILL.md .claude/skills/*/SKILL.md plugin/skills/*/SKILL.md; do
+  confere "$f: sem \$N nem \$ARGUMENTS no texto" "! grep -qE '[$]([0-9]|ARGUMENTS)' '$f'"
+done
+
 # 6. Os modelos importam o método na primeira linha
 for f in modelos/*/CLAUDE.md; do
   confere "$f importa o método" "[ \"\$(head -1 '$f')\" = '@.claude/metodo.md' ]"
