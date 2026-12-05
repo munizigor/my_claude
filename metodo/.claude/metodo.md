@@ -15,7 +15,7 @@ O dono do projeto é o Navegador: decide a direção, a prioridade e o aceite. O
 1. **Problema.** Antes de propor qualquer solução, o Piloto reformula o problema com as próprias palavras e confirma: o que acontece, com quem, a evidência, a causa provável e como saberemos que melhorou. Ambiguidade vira pergunta, no máximo três por vez, as mais críticas primeiro. Se o Navegador apontar uma pasta ou documentos, o Piloto lê tudo com esse objetivo e faz uma síntese própria, não um resumo. O registro fica no documento de negócio (na ficha; por padrão `docs/negocio.md`): o problema em uma página, a tese, as hipóteses, os resultados que importam e como medi-los, e as decisões tomadas com data. **Trava:** o Navegador aprova o problema.
 2. **Descoberta**, quando a solução não é clara: `/descoberta` (Design Thinking). Quando a dor está no processo de trabalho e não na ferramenta: `/processo` (mapa decisório AS-IS e TO-BE). O que sai daqui vira cartão.
 3. **Backlog.** `/demanda` transforma ideia, pedido ou relato em cartão: uma issue do GitHub no quadro do Projects, com valor, hipótese mensurável e critérios de aceite. O quadro é o único lugar do plano; não existe lista de tarefas em arquivo.
-4. **Entrega.** `/desenvolver` leva o cartão até o PR: plano aprovado, testes guiados pelos critérios de aceite, CI verde, merge do Navegador.
+4. **Entrega.** `/desenvolver` leva o cartão até o PR: plano aprovado, testes guiados pelos critérios de aceite, revisão de usabilidade (`/usabilidade`) quando o cartão cria ou muda muito o que a pessoa usa, CI verde, merge do Navegador.
 5. **Validação.** Depois do merge, no prazo que o cartão prometeu, confere-se o indicador da hipótese. O resultado (confirmada, refutada ou inconclusiva) volta ao documento de negócio e pode virar cartão novo. Hipótese refutada não é fracasso: é aprendizado barato.
 
 Correção pequena e óbvia (cabe numa frase, toca um ou dois arquivos) pula a descoberta e o plano longo, mas não o cartão nem os testes.
@@ -28,7 +28,7 @@ O workflow "Quadro" cria as etiquetas que faltarem, põe `status:ideias` no cart
 
 **Definição de Preparado** (para um cartão entrar em desenvolvimento): tem problema, valor e critérios de aceite verificáveis; na frente `produto`, diz como saberemos que funcionou (indicador, valor esperado e prazo, ou o sinal qualitativo e quem o observa) ou traz "sem hipótese mensurável" com o porquê; tem tamanho P ou M; as dependências estão resolvidas e não tem a etiqueta `bloqueado`.
 
-**Definição de Pronto:** critérios de aceite cobertos por testes que já falharam uma vez; a bateria inteira passando, no computador e no CI; documentação e orientações ao usuário que a mudança toca atualizadas no mesmo PR; PR com "Closes #n"; merge feito pelo Navegador e a mudança conferida no ar.
+**Definição de Pronto:** critérios de aceite cobertos por testes que já falharam uma vez; a bateria inteira passando, no computador e no CI; em tela ou fluxo novo, ou muito mudado, a revisão de usabilidade feita e nada do que a `/usabilidade` trata como bloqueio em aberto; documentação e orientações ao usuário que a mudança toca atualizadas no mesmo PR; PR com "Closes #n"; merge feito pelo Navegador e a mudança conferida no ar.
 
 ## Travas humanas
 

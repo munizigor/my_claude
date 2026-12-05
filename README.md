@@ -7,7 +7,7 @@ Meu método para criar soluções digitais para problemas e necessidades reais c
 1. **Problema.** A dor, quem sofre, a evidência, a tese e as hipóteses, no `docs/negocio.md` do projeto. Trava: o Navegador aprova o problema.
 2. **Descoberta**, quando a solução não é clara: `/descoberta` (Design Thinking) ou, se a dor está no processo de trabalho, `/processo` (mapa decisório AS-IS e TO-BE).
 3. **Backlog.** `/demanda` transforma ideia em cartão (issue do GitHub, no quadro do Projects) com valor, hipótese mensurável e critérios de aceite.
-4. **Entrega.** `/desenvolver` leva o cartão até o PR: plano aprovado, testes guiados pelos critérios, CI verde, merge do Navegador.
+4. **Entrega.** `/desenvolver` leva o cartão até o PR: plano aprovado, testes guiados pelos critérios, revisão de usabilidade (`/usabilidade`) em tela ou fluxo novo, CI verde, merge do Navegador.
 5. **Validação.** No prazo que o cartão prometeu, confere-se o indicador; o aprendizado volta ao documento de negócio.
 
 As regras completas estão em [`metodo/.claude/metodo.md`](metodo/.claude/metodo.md).
@@ -19,7 +19,7 @@ As regras completas estão em [`metodo/.claude/metodo.md`](metodo/.claude/metodo
 plugin/                  skill metodo (contrato e camadas) e os subagentes executor, mecanico e revisor
 metodo/                  o que vai para cada projeto e se mantém em dia sozinho
   .claude/metodo.md        o contrato: papéis, ciclo, quadro, travas, git, testes, escrita
-  .claude/skills/          demanda, desenvolver, descoberta, processo
+  .claude/skills/          demanda, desenvolver, usabilidade, descoberta, processo
 modelos/                 copiados uma vez, na criação do projeto, e depois do projeto
   comum/                   docs/negocio.md e os workflows Quadro e Método
   software/                CLAUDE.md com a ficha do método e .claude/settings.json
@@ -69,6 +69,6 @@ Para mexer no quadro pela linha de comando (precisa do `gh` com `gh auth refresh
 
 ## Testes
 
-`bash testes/rodar.sh` confere que o método se instala e se atualiza sem estragar as skills próprias de um projeto, que as skills se apresentam direito, que os modelos importam o método, que as ferramentas compilam e que nenhum texto tem travessão. O GitHub roda a mesma bateria em cada PR.
+`bash testes/rodar.sh` confere que o método se instala e se atualiza sem estragar as skills próprias de um projeto, que as skills se apresentam direito, que os modelos importam o método, que as ferramentas compilam, que as cópias de terceiros da `/usabilidade` continuam iguais ao registro de origem e que nenhum texto próprio tem travessão. O GitHub roda a mesma bateria em cada PR.
 
 Este repositório é público: nada de cliente, dado pessoal ou segredo entra aqui.

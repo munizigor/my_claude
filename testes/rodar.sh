@@ -83,8 +83,27 @@ else
   echo "pula YAML (sem PyYAML)"
 fi
 
-# 8. Sem travessão em nenhum texto (combinado de escrita)
-travessoes=$(grep -rln "$(printf '\342\200\224')" --include='*.md' --include='*.yml' --include='*.sh' --include='*.py' --include='*.json' . | grep -v '^./.git/')
+# 8. As cópias de terceiros têm origem, commit e licença anotados e não mudaram desde a cópia
+for t in metodo/.claude/skills/*/references/terceiros; do
+  [ -d "$t" ] || continue
+  confere "$t: cópias iguais ao registro (SHA256SUMS)" "(cd '$t' && sha256sum --quiet -c SHA256SUMS > /dev/null 2>&1)"
+  semregistro=$(cd "$t" && find . -type f ! -name SHA256SUMS ! -name ORIGEM.md ! -name '.*' | sed 's|^\./||' | while IFS= read -r a; do grep -qF "  $a" SHA256SUMS || echo "$a"; done)
+  confere "$t: nenhuma cópia fora do registro${semregistro:+ ($semregistro)}" "[ -z \"\$semregistro\" ]"
+  for d in "$t"/*/; do
+    nome=$(basename "$d")
+    confere "$t: ORIGEM.md anota o commit de $nome" "grep -E '^\| .$nome. ' '$t/ORIGEM.md' | grep -qE '[0-9a-f]{40}'"
+    confere "$t: $nome vem com a licença" "[ -s '$d/LICENSE' ]"
+  done
+done
+# Uma cópia alterada sem refazer o registro tem de ser pega
+alterada="$tmp/terceiros"
+cp -R metodo/.claude/skills/usabilidade/references/terceiros "$alterada"
+echo "mudança" >> "$alterada/web-interface-guidelines/command.md"
+confere "cópia alterada sem refazer o registro é pega" "! (cd '$alterada' && sha256sum --quiet -c SHA256SUMS > /dev/null 2>&1)"
+confere "a skill usabilidade traz as cópias de terceiros" "[ -f metodo/.claude/skills/usabilidade/references/terceiros/SHA256SUMS ]"
+
+# 9. Sem travessão em nenhum texto próprio (combinado de escrita); só as subpastas das cópias de terceiros ficam como vieram
+travessoes=$(grep -rln "$(printf '\342\200\224')" --include='*.md' --include='*.yml' --include='*.sh' --include='*.py' --include='*.json' . | grep -v '^./.git/' | grep -v '/references/terceiros/[^/]*/')
 confere "nenhum travessão${travessoes:+ (em: $travessoes)}" "[ -z \"\$travessoes\" ]"
 
 echo
