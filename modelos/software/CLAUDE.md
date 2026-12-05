@@ -15,7 +15,7 @@ docs/ e deixar só o ponteiro. Nunca criar outro CLAUDE.md (nem pelo /init).
 
 ## Ficha do método
 
-As skills (`/demanda`, `/desenvolver`, `/descoberta`, `/processo`) leem daqui o que é deste projeto.
+As skills (`/demanda`, `/desenvolver`, `/usabilidade`, `/descoberta`, `/processo`) leem daqui o que é deste projeto.
 
 - **Navegador:** [nome]. Faz o merge na `main`, pelo GitHub.
 - **Documento de negócio:** `docs/negocio.md`.
@@ -25,6 +25,7 @@ As skills (`/demanda`, `/desenvolver`, `/descoberta`, `/processo`) leem daqui o 
 - **Bateria de testes:** `[npm test]`, em [N] minutos; testes novos em [`testes/`].
 - **Escritas que esperam o ok:** [banco de produção e de teste, configuração do serviço de login, envio de e-mail...].
 - **Conferências antes do PR:** [guia do usuário, design system, protótipo de referência; ou "nenhuma além do método"].
+- **Usabilidade:** [onde a interface roda para a revisão (ambiente local ou prévia e como subir), o design system que vale sobre a recomendação genérica e para quem é o produto; ou "sem interface"].
 - **Publicação:** [como vai para o ar e como conferir: deploy a cada push na `main`, prévia por PR, endereço].
 
 ## Stack

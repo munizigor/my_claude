@@ -37,6 +37,7 @@ Leia o código que o cartão toca antes de propor qualquer coisa. Mostre um plan
 - o que muda, arquivo por arquivo, em poucas linhas;
 - **cada critério de aceite e o teste que vai prová-lo**, no lugar que a ficha indica;
 - se há mudança de banco, dado novo de usuário, escrita fora do repositório ou mudança visível para o usuário;
+- se a revisão de usabilidade se aplica: funcionalidade nova que a pessoa vê, fluxo novo ou mudança substancial numa tela que já existe (o critério está na `/usabilidade`);
 - o que fica fora, se o cartão der margem a crescer.
 
 Espere o ok. Se o plano mudar muito no caminho, mostre de novo.
@@ -61,12 +62,13 @@ Escreva os testes de cada critério junto com o código. Depois de implementar, 
 
 - A bateria inteira passando (comando na ficha); commit só assim.
 - Faça as conferências que a ficha lista para antes do PR (design system, protótipo de referência, guia do usuário, tour, documentação).
+- Se o plano marcou a revisão de usabilidade, rode a `/usabilidade` onde a ficha disser: no ambiente local, agora; se só houver prévia, logo depois do push, com o PR ainda em rascunho. O que bloqueia o PR e o que vira cartão está nela.
 - Releia o próprio diff como um revisor faria; num cartão M, use também o `/code-review`.
 
 ### 8. Entregar
 
 - Commit em português, com título curto e o porquê no corpo, terminando com "Closes #n".
-- Faça o push da branch e abra o PR sem esperar o ok, só com a bateria passando inteira. O PR leva "Closes #n" na descrição, o que mudou, como foi testado e o que fica pendente.
+- Faça o push da branch e abra o PR sem esperar o ok, só com a bateria passando inteira. O PR leva "Closes #n" na descrição, o que mudou, como foi testado, a seção "Usabilidade" quando a revisão rodou e o que fica pendente.
 - Depois do push, confira os checks do PR; check vermelho se corrige na mesma branch. Mudança visível: confira a prévia antes de recomendar o merge, quando o projeto tiver prévia. Nunca mergear o PR.
 
 ### 9. Depois do merge
