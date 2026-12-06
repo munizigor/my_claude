@@ -32,6 +32,7 @@ Se o problema ainda não está claro, ou se há várias soluções possíveis e 
 - Diga a qual resultado o item serve e a qual hipótese, decisão ou cartão ele se liga. Se não servir a nenhum, avise e pergunte se é para registrar mesmo assim. O que só deixa mais bonito, sem mexer em nenhum resultado, vai para a fase mais tardia da ficha.
 - Separe necessidade de preferência. Pergunte se o pedido atende a todos os que usam o sistema ou é gosto de quem pediu. Se for necessidade, a mudança vale para todos. Se for preferência, não mude o padrão de todos: veja se o que já existe atende (e diga como), ou proponha a personalização mínima, aplicando a outros casos uma escolha que já exista antes de criar uma nova, e só até onde personalizar faz sentido. Diga no cartão qual dos dois casos é e ponha no "Fora do escopo" o que ficou de fora.
 - Aplique as regras próprias do projeto que a ficha listar para cartões (marca, design system, público).
+- Veja se o item toca dado de pessoa, login, dinheiro, regra de acesso, arquivo ou texto que vem de fora, serviço externo ou segredo. Se tocar, rode o modo 1 da `/seguranca` e leve o resultado para a seção "Risco" do item. Se não tocar, a seção não entra.
 - Quando a demanda for uma escolha de negócio a fazer (preço, contrato, quem paga), o item é uma decisão: etiqueta `decisão`, frente `negócio`, e o corpo lista as opções e o que falta saber para decidir.
 - Escolha como saberemos que funcionou. A métrica sai, de preferência, de um indicador do documento de negócio ou dos dados de uso que a ficha aponta. Se a métrica depender de algo que ainda não é registrado, diga isso no cartão e inclua nos critérios de aceite registrar o que falta. Sem medida possível, use um sinal qualitativo e diga quem o observa.
 
@@ -53,6 +54,8 @@ Título curto, no infinitivo ou como resultado, sem prefixo de tipo. Corpo nesta
 **Critérios de aceite.**
 - <Comportamento verificável, que vira teste no lugar que a ficha indica.>
 - <...>
+
+**Risco.** <Só quando o item toca dado, login, dinheiro, acesso, entrada de fora, serviço externo ou segredo: o que pode dar errado e a prova de que não acontece, uma linha para cada, como a `/seguranca` descreve.>
 
 **Dependências.** <Cartões ou decisões de que depende, com #n. Omitir se não houver.>
 

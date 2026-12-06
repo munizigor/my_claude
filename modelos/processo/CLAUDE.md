@@ -22,6 +22,7 @@ skill /processo: referencie, não cole. Nunca criar outro CLAUDE.md (nem pelo /i
 - **Dados para medir:** [onde estão o tempo, o volume e o retrabalho de hoje; ou "sem linha de base: medir antes de mudar"].
 - **Bateria de testes:** o teste de mesa de cada pacote, registrado em `docs/`.
 - **Escritas que esperam o ok:** [publicação de norma, mensagem a quem opera, mudança em sistema do órgão].
+- **Segurança:** [que dado de pessoa o processo trata, quem pode ver e onde ele fica guardado; ou "sem dado de pessoa"].
 - **Publicação:** [o rito de publicação de norma interna e quem assina].
 
 ## O método quando a entrega é processo
